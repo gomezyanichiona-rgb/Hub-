@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="University Grade Calculator — calculate weighted marks and exam targets offline.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>University Grade Calculator</title>
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splash-logo">±</div>
+  <div class="splash-name">University Grade Calculator</div>
+  <div class="splash-tag">CALCULATE WITH CONFIDENCE</div>
+</div>
+
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">±</span><span>GRADE CALCULATOR</span></div>
+  <span id="connectionStatus" class="status">READY</span>
+</header>
+
+<nav class="tabs" aria-label="Application sections">
+  <button class="tab active" data-page="calculator">Calculator</button>
+  <button class="tab" data-page="grades">Grades</button>
+  <button class="tab" data-page="target">Exam target</button>
+  <button class="tab" data-page="courses">My courses</button>
+  <button class="tab" data-page="settings">Settings</button>
+</nav>
+
+<main>
+<section id="page-calculator" class="page active">
+  <div class="calc-display"><div id="calcExpression" class="expression"></div><output id="calcDisplay" class="display-number">0</output></div>
+  <div class="keypad">
+    <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="sign">+/−</button><button class="key utility" data-action="percent">%</button><button class="key operator" data-operator="÷">÷</button>
+    <button class="key" data-number="7">7</button><button class="key" data-number="8">8</button><button class="key" data-number="9">9</button><button class="key operator" data-operator="×">×</button>
+    <button class="key" data-number="4">4</button><button class="key" data-number="5">5</button><button class="key" data-number="6">6</button><button class="key operator" data-operator="−">−</button>
+    <button class="key" data-number="1">1</button><button class="key" data-number="2">2</button><button class="key" data-number="3">3</button><button class="key operator" data-operator="+">+</button>
+    <button class="key zero" data-number="0">0</button><button class="key" data-action="decimal">.</button><button class="key operator" data-action="equals">=</button>
+  </div>
+  <p class="subtle center">A simple calculator for everyday calculations.</p>
+</section>
+
+<section id="page-grades" class="page">
+  <div class="intro"><div class="eyebrow">WEIGHTED ASSESSMENTS</div><h1>Overall course grade</h1><p>Enter marks obtained and the maximum marks for each assessment.</p></div>
+  <form id="gradesForm" class="panel">
+    <label class="field"><span>Course name <small>(optional)</small></span><input id="gradeCourse" maxlength="60" placeholder="e.g. College Algebra"></label>
+    <div class="assessment">
+      <div class="assessment-title"><b>Test 1</b><span>20% weight</span></div>
+      <label class="field"><span>Marks obtained</span><input id="gT1" type="number" min="0" step="any" inputmode="decimal" placeholder="35" required></label>
+      <label class="field"><span>Total marks</span><input id="gT1Max" type="number" min="0.000001" step="any" inputmode="decimal" value="50" required></label>
+    </div>
+    <div class="assessment">
+      <div class="assessment-title"><b>Test 2</b><span>20% weight</span></div>
+      <label class="field"><span>Marks obtained</span><input id="gT2" type="number" min="0" step="any" inputmode="decimal" placeholder="40" required></label>
+      <label class="field"><span>Total marks</span><input id="gT2Max" type="number" min="0.000001" step="any" inputmode="decimal" value="50" required></label>
+    </div>
+    <div class="assessment">
+      <div class="assessment-title"><b>End-of-semester exam</b><span>60% weight</span></div>
+      <label class="field"><span>Marks obtained</span><input id="gExam" type="number" min="0" step="any" inputmode="decimal" placeholder="75" required></label>
+      <label class="field"><span>Total marks</span><input id="gExamMax" type="number" min="0.000001" step="any" inputmode="decimal" value="100" required></label>
+    </div>
+    <button class="primary" type="submit">Calculate overall mark</button>
+    <button class="secondary" type="button" id="saveGrade" disabled>Save this course result</button>
+    <div id="gradeResult" class="result empty" aria-live="polite">Your weighted result will appear here.</div>
+  </form>
+</section>
+
+<section id="page-target" class="page">
+  <div class="intro"><div class="eyebrow">PLAN YOUR EXAM</div><h1>Exam mark needed</h1><p>Find the examination percentage needed to reach your desired overall course mark.</p></div>
+  <form id="targetForm" class="panel">
+    <div class="assessment">
+      <div class="assessment-title"><b>Test 1</b><span>20% weight</span></div>
+      <div class="two-fields">
+        <label class="field"><span>Obtained</span><input id="tT1" type="number" min="0" step="any" placeholder="35" required></label>
+        <label class="field"><span>Out of</span><input id="tT1Max" type="number" min="0.000001" step="any" value="50" required></label>
+      </div>
+    </div>
+    <div class="assessment">
+      <div class="assessment-title"><b>Test 2</b><span>20% weight</span></div>
+      <div class="two-fields">
+        <label class="field"><span>Obtained</span><input id="tT2" type="number" min="0" step="any" placeholder="40" required></label>
+        <label class="field"><span>Out of</span><input id="tT2Max" type="number" min="0.000001" step="any" value="50" required></label>
+      </div>
+    </div>
+    <label class="field"><span>Desired overall mark (%)</span>
+      <select id="targetPreset"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="custom">Custom target</option></select>
+    </label>
+    <label class="field" id="customTargetWrap" hidden><span>Custom target (%)</span><input id="customTarget" type="number" min="0" max="100" step="any" placeholder="Enter 0–100"></label>
+    <button class="primary" type="submit">Calculate required exam mark</button>
+    <div id="targetResult" class="result empty" aria-live="polite">Your required exam mark will appear here.</div>
+    <p class="subtle">The target is configurable. Confirm your programme's official distinction threshold.</p>
+  </form>
+</section>
+
+<section id="page-courses" class="page">
+  <div class="intro"><div class="eyebrow">YOUR SAVED RESULTS</div><h1>My courses</h1><p>Saved results stay on this device. The average shown is a simple average, not a credit-weighted GPA.</p></div>
+  <div id="courseSummary" class="summary-card"><span class="muted">Simple average</span><strong id="courseAverage">—</strong><small id="courseCount">No saved courses yet</small></div>
+  <div id="courseList" class="course-list"><div class="empty-state">Your saved course results will appear here.</div></div>
+  <button id="clearCourses" class="secondary danger" type="button">Delete all saved courses</button>
+</section>
+
+<section id="page-settings" class="page">
+  <div class="intro"><div class="eyebrow">APPLICATION</div><h1>Settings</h1><p>Manage the calculator on this device.</p></div>
+  <div class="panel settings-panel">
+    <div class="setting-row"><div><b>Assessment weighting</b><p>Test 1: 20% · Test 2: 20% · Exam: 60%</p></div><span class="pill">100%</span></div>
+    <div class="setting-row"><div><b>Offline availability</b><p id="offlineText">The app can be used offline after it has loaded and cached successfully.</p></div><span class="pill" id="offlinePill">Checking</span></div>
+    <button id="installHelp" class="secondary" type="button">How to install on Android</button>
+    <button id="resetApp" class="secondary danger" type="button">Reset calculator display</button>
+    <p class="subtle">Your saved course results are stored locally in this browser. Clearing browser site data may remove them.</p>
+  </div>
+</section>
+</main>
+<footer>UNIVERSITY GRADE CALCULATOR <span>·</span> OFFLINE-READY</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="./script.js"></script>
+</body>
+</html>
